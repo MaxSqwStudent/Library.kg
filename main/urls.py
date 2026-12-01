@@ -21,6 +21,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 from book.views import about_me_view, love_authors_view, live_time_view, book_view, book_detail_view
+from cloth.views import cloth_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -28,7 +29,8 @@ urlpatterns = [
     path('love_authors/', love_authors_view),
     path('live_time/', live_time_view),
     path('book/', book_view),
-    path('book/<int:id>/', book_detail_view)
+    path('book/<int:id>/', book_detail_view),
+    path('cloth_list/', cloth_view)
 ]
 
 urlpatterns += static(settings.MEDIA_URL,

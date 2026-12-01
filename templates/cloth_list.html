@@ -1,0 +1,39 @@
+<h1>Список одежды</h1>
+
+<ul>
+    {% for i in cloth %}
+
+        <li>
+            <h2>{{i.title}} | Size: {{i.size}}</h2>
+
+            <p>Дата создания: {{i.created_at}}</p>
+
+            {% if i.article %}
+                <p>Арт: {{i.article.article_code}}</p>
+            {% else %}
+                <p>Арт: Не указано</p>
+            {% endif %}
+
+            <p>Отзывы:</p>
+                <ul>
+                {% for comment in i.comment.all %}
+                    <li>
+                        <p>Оценка: {{comment.mark}} | {{comment.descriptions}}</p>
+                    </li>
+                {% empty %}
+                    <p>Отзывов нету</p>
+                {% endfor %}
+                
+                </ul>
+            <p>Покупатели:</p>
+                <ul>
+                {% for buyer in i.buyer.all %}
+                    <span>{{buyer.name}}, </span>
+                {% empty %}
+                    <p>Еще никто не купил</p>
+                {% endfor %}
+                </ul>
+        </li>
+
+    {% endfor %}
+</ul>
