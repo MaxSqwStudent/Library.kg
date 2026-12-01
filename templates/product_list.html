@@ -1,0 +1,11 @@
+<h1>Список Product</h1>
+
+<ul>
+    {% for i in product_list %}
+        <li>
+            <h2>{{i.title}}</h2>
+            <spin>Стоимость: {{i.price}} {{i.currency}}</spin>
+            <a href="/product/{{i.id}}/">Подробнее</a>
+        </li>
+    {% endfor %}
+</ul>
