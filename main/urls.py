@@ -20,13 +20,15 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 
-from book.views import about_me_view, love_authors_view, live_time_view
+from book.views import about_me_view, love_authors_view, live_time_view, book_view, book_detail_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('about_me', about_me_view),
-    path('love_authors', love_authors_view),
-    path('live_time', live_time_view),
+    path('about_me/', about_me_view),
+    path('love_authors/', love_authors_view),
+    path('live_time/', live_time_view),
+    path('book/', book_view),
+    path('book/<int:id>/', book_detail_view)
 ]
 
 urlpatterns += static(settings.MEDIA_URL,
