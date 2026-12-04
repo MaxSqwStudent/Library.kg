@@ -2,6 +2,8 @@
 
 
 <ul>
+    
+    <a href="/create_book/">Добавить книгу</a>
 
 {% for i in book_list %}
 
@@ -10,7 +12,10 @@
         <img src="{{i.image_1.url}}" alt="" width="250" height="340">
         <p>Автор книги: {{i.author}}</p>
         <p>Дата создания поста: {{i.created_at}}</p>
+        <br>
         <a href="/book/{{i.id}}">Подробнее</a>
+        <a href="/book/{{ i.id }}/update/">Изменить</a>
+        <a href="/book/{{ i.id }}/delete/">Удалить</a>
     </li>
     
 {% endfor %}
